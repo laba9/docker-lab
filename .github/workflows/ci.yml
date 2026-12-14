@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, Dev]
+  pull_request:
+    branches: [main, Dev]
+
+jobs:
+  build-job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Building the project..."
+
+  test-job:
+    runs-on: ubuntu-latest
+    needs: build-job
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Running tests..."
+
+  deploy-job:
+    runs-on: ubuntu-latest
+    needs: test-job
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Deploying the project..." > result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deploy-result
+          path: result.txt
